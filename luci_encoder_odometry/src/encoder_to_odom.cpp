@@ -12,9 +12,13 @@
 
 // Define variables
 float meter_conv = 0.0254; // inches to meters
-float wheelDiameter = 13.5 * meter_conv;
+// Effective values, fitted against a motion-capture system on 2026-11-30 (two drives, 285
+// half-second windows of driving and turning in place): each encoder degree is 1.18 mm of
+// wheel travel and the chair turns as if its drive wheels were 0.570 m apart. The nominal
+// 13.5 in wheel and 22 in track read 6 % long in distance and 8 % high in turning.
+float wheelDiameter = 0.3219;                         // meters (12.67 in effective)
 float wheelCircumference = wheelDiameter * M_PI;      // meters
-float wheelBase = 22 * meter_conv;               // meters
+float wheelBase = 0.570;                              // meters
 float gearRatio = 2.38;               // dimensionless
 float rolloverThreshold = 100.0;       // degrees
 bool rightMotorForwardIncreases = true;
